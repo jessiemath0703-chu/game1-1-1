@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Jessie Math｜一年級｜ 10 以內的數</title>
+
+  <!-- Fonts / Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    :root{
+      --ink:#0f172a; --muted:#64748b; --line:#e5e7eb;
+      --bg:#f4f6fb; --card:#ffffff; --shadow:0 12px 34px rgba(2,8,23,.10);
+      --radius:18px; --safe:16px;
+
+      --brand:#5f73ff;
+      --brand2:#f7b3c2;
+      --accent:#f9d85d;
+      --good:#16a34a;
+      --bad:#dc2626;
+
+      --pill:#ffffff;
+      --pillLine:#dbe4ff;
+      --hero:#ffffff;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:"Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(95,115,255,.10) 1px, transparent 1px) 0 0/22px 22px,
+        radial-gradient(circle at 12px 12px, rgba(247,179,194,.10) 1px, transparent 1px) 0 0/26px 26px,
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 50%, #f9fafb 100%);
+    }
+
+    /* --- Hero --- */
+    .hero{
+      position:sticky; top:0; z-index:50;
+      background:var(--hero);
+      border-bottom:3px solid var(--accent);
+      box-shadow:0 10px 30px rgba(2,8,23,.06);
+    }
+    .heroInner{
+      max-width:1080px;
+      margin:0 auto;
+      padding:12px var(--safe);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brandLeft{
+      display:flex; align-items:center; gap:12px;
+      min-width:200px;
+    }
+    .avatarRing{
+      width:46px; height:46px;
+      border-radius:999px;
+      border:3px solid #ffa600;
+      display:grid; place-items:center;
+      background:transparent;
+      flex:0 0 auto;
+      overflow:hidden;
+    }
+    .avatarRing img{
+      width:38px; height:38px;
+      object-fit:contain;
+      background:transparent;
+    }
+    .brandName{
+      font-family:"Fredoka","Noto Sans TC",sans-serif;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:26px;
+      line-height:1;
+    }
+    .heroRight{
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pillLink{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:var(--pill);
+      border:1px solid var(--pillLine);
+      color:var(--ink);
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 8px 18px rgba(2,8,23,.06);
+      transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .pillLink:hover{ transform:translateY(-1px); border-color:#c7d2fe; box-shadow:0 12px 26px rgba(2,8,23,.10); }
+    .pillLink .ico{ color:var(--brand); }
+    .pillLink.back{ border:2px solid rgba(95,115,255,.45); }
+    .pillLink.back .ico{ color:var(--brand); }
+
+    /* --- Layout --- */
+    .wrap{
+      max-width:1080px;
+      margin:0 auto;
+      padding:16px var(--safe) 28px;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      align-items:start;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(226,232,240,.9);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .cardHead{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(226,232,240,.9);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .title{ margin:0; font-size:18px; font-weight:900; letter-spacing:.2px; }
+    .sub{ margin:2px 0 0; font-size:13px; color:var(--muted); font-weight:700; }
+    .cardBody{ padding:16px; }
+
+    .chipRow{ display:flex; flex-wrap:wrap; gap:10px; }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(203,213,225,.85);
+      background:#fff;
+      font-weight:800;
+      color:var(--ink);
+      user-select:none;
+    }
+    .chip .dot{
+      width:10px; height:10px; border-radius:999px; background:var(--brand);
+      box-shadow:0 0 0 4px rgba(95,115,255,.12);
+    }
+
+    .btnRow{ display:flex; flex-wrap:wrap; gap:10px; }
+    .btn{
+      appearance:none;
+      border:0;
+      background:linear-gradient(135deg, var(--brand), #7c3aed);
+      color:#fff;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:900;
+      letter-spacing:.2px;
+      box-shadow:0 14px 30px rgba(95,115,255,.25);
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+      transition:transform .12s ease, filter .12s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); filter:brightness(1.03); }
+    .btn:active{ transform:translateY(0px); filter:brightness(.98); }
+    .btn:disabled{ opacity:.55; cursor:not-allowed; filter:saturate(.85); transform:none; }
+
+    .btnGhost{
+      background:#fff;
+      color:var(--ink);
+      border:1px solid rgba(203,213,225,.9);
+      box-shadow:0 10px 24px rgba(2,8,23,.07);
+    }
+    .btnGood{ background:linear-gradient(135deg, #22c55e, #16a34a); box-shadow:0 14px 30px rgba(34,197,94,.25); }
+    .btnBad{ background:linear-gradient(135deg, #ef4444, #b91c1c); box-shadow:0 14px 30px rgba(239,68,68,.22); }
+
+    .mini{ font-size:12px; font-weight:800; color:var(--muted); line-height:1.55; }
+
+    /* --- Screen management --- */
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    /* --- Start Screen --- */
+    .bigHero{
+      padding:16px;
+      border-radius:18px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(249,216,93,.22), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(247,179,194,.18), transparent 55%),
+        radial-gradient(circle at 50% 80%, rgba(95,115,255,.14), transparent 55%),
+        #fff;
+      border:1px solid rgba(226,232,240,.9);
+      box-shadow:var(--shadow);
+    }
+    .bigTitle{ margin:0; font-size:22px; font-weight:1000; letter-spacing:.2px; }
+    .bigTitle span{ color:var(--brand); }
+    .bigSub{ margin:6px 0 0; color:var(--muted); font-weight:800; line-height:1.5; }
+    .formRow{
+      margin-top:14px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center;
+    }
+    .input{
+      flex:1 1 220px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      font-weight:900;
+      outline:none;
+      box-shadow:0 10px 22px rgba(2,8,23,.06);
+    }
+    .input:focus{ border-color:#c7d2fe; box-shadow:0 14px 30px rgba(95,115,255,.14); }
+
+    /* --- Level Select --- */
+    .levelGrid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:12px;
+    }
+    .levelCard{
+      border-radius:18px;
+      border:1px solid rgba(226,232,240,.95);
+      background:#fff;
+      box-shadow:0 14px 30px rgba(2,8,23,.08);
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+      position:relative;
+    }
+    .levelCard:hover{ transform:translateY(-2px); box-shadow:0 18px 40px rgba(2,8,23,.12); }
+    .levelTop{
+      padding:14px 14px 10px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .badge{
+      width:40px; height:40px;
+      border-radius:14px;
+      display:grid; place-items:center;
+      background:rgba(95,115,255,.12);
+      border:1px solid rgba(95,115,255,.18);
+      font-size:18px;
+    }
+    .levelName{ font-weight:1000; margin:0; font-size:16px; letter-spacing:.2px; }
+    .levelDesc{
+      margin:4px 0 0;
+      font-size:12px;
+      font-weight:800;
+      color:var(--muted);
+      line-height:1.55;
+    }
+    .levelFoot{
+      padding:12px 14px 14px;
+      border-top:1px solid rgba(226,232,240,.9);
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .tinyPill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(203,213,225,.9);
+      font-weight:900;
+      background:#fff;
+      font-size:12px;
+    }
+    .tinyPill i{ color:var(--brand); }
+
+    /* --- Difficulty --- */
+    .segRow{ display:flex; gap:10px; flex-wrap:wrap; }
+    .seg{
+      display:flex;
+      padding:6px;
+      border-radius:999px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(2,8,23,.06);
+      overflow:hidden;
+    }
+    .seg button{
+      border:0; background:transparent;
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:1000;
+      cursor:pointer;
+      color:var(--muted);
+      user-select:none;
+      display:inline-flex; align-items:center; gap:8px;
+      transition:background .12s ease, color .12s ease;
+      white-space:nowrap;
+    }
+    .seg button.active{
+      background:linear-gradient(135deg, rgba(95,115,255,.18), rgba(124,58,237,.14));
+      color:var(--ink);
+    }
+
+    /* --- Game HUD --- */
+    .hud{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 14px;
+      border-bottom:1px solid rgba(226,232,240,.9);
+      background:
+        radial-gradient(circle at 15% 50%, rgba(95,115,255,.10), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(247,179,194,.12), transparent 55%),
+        #fff;
+    }
+    .hudLeft, .hudRight{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .hudPill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      font-weight:1000;
+      font-size:12px;
+      box-shadow:0 10px 20px rgba(2,8,23,.06);
+    }
+    .hudPill i{ color:var(--brand); }
+    .hudPill .good{ color:var(--good); }
+    .hudPill .bad{ color:var(--bad); }
+
+    .progress{
+      width:160px;
+      height:10px;
+      border-radius:999px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(2,8,23,.06);
+    }
+    .bar{
+      height:100%;
+      width:100%;
+      background:linear-gradient(90deg, var(--brand), #22c55e, var(--accent));
+      transform-origin:left center;
+      transform:scaleX(1);
+      transition:transform .12s linear;
+    }
+
+    /* --- Game Area --- */
+    .gameArea{
+      padding:14px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+    }
+
+    .sceneCard{
+      border-radius:18px;
+      border:1px solid rgba(226,232,240,.95);
+      background:
+        radial-gradient(circle at 20% 30%, rgba(249,216,93,.18), transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(95,115,255,.14), transparent 60%),
+        #fff;
+      box-shadow:0 14px 30px rgba(2,8,23,.08);
+      padding:14px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .sceneArt{
+      width:96px; height:96px;
+      border-radius:18px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      overflow:hidden;
+      box-shadow:0 10px 22px rgba(2,8,23,.06);
+    }
+    .sceneText{ flex:1; min-width:0; }
+    .prompt{ margin:0; font-weight:1000; font-size:16px; line-height:1.5; }
+    .prompt .hi{ color:var(--brand); }
+    .hint{ margin:6px 0 0; color:var(--muted); font-weight:900; font-size:12px; line-height:1.6; }
+
+    .workCard{
+      border-radius:18px;
+      border:1px solid rgba(226,232,240,.95);
+      background:#fff;
+      box-shadow:0 14px 30px rgba(2,8,23,.08);
+      padding:14px;
+    }
+
+    /* --- Drag & Drop Generic --- */
+    .tray{
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+      padding:10px;
+      border-radius:16px;
+      border:1px dashed rgba(148,163,184,.8);
+      background:rgba(241,245,249,.6);
+      min-height:62px;
+    }
+    .item{
+      width:54px; height:54px;
+      border-radius:16px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      display:grid; place-items:center;
+      font-size:28px;
+      cursor:grab;
+      user-select:none;
+      box-shadow:0 10px 18px rgba(2,8,23,.08);
+      transition:transform .12s ease, opacity .12s ease;
+      touch-action:none;
+      -webkit-user-drag:none;
+    }
+    .item:active{ cursor:grabbing; transform:scale(.98); }
+
+    .dropZone{
+      border-radius:16px;
+      border:2px dashed rgba(95,115,255,.28);
+      background:rgba(95,115,255,.06);
+      min-height:76px;
+      padding:10px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center;
+      justify-content:flex-start;
+      position:relative;
+    }
+    .dropZone.good{ border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.08); }
+    .dropZone.bad{ border-color:rgba(239,68,68,.45); background:rgba(239,68,68,.08); }
+
+    .countBubble{
+      position:absolute;
+      top:10px; right:10px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(203,213,225,.9);
+      background:#fff;
+      font-weight:1000;
+      font-size:12px;
+      box-shadow:0 10px 20px rgba(2,8,23,.06);
+      display:flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .countBubble i{ color:var(--brand); }
+
+    /* --- Push/Slide Control --- */
+    .pushWrap{
+      margin-top:12px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(203,213,225,.9);
+      background:linear-gradient(135deg, rgba(95,115,255,.08), rgba(247,179,194,.08));
+      box-shadow:0 14px 28px rgba(2,8,23,.08);
+    }
+    .pushLabel{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-weight:1000;
+      margin-bottom:8px;
+    }
+    .pushLabel span{ color:var(--muted); font-size:12px; font-weight:900; }
+    input[type="range"]{ width:100%; accent-color: var(--brand); }
+
+    /* --- Level 3 slots --- */
+    .slots{
+      display:grid;
+      grid-template-columns:repeat(5, minmax(0,1fr));
+      gap:10px;
+    }
+    .slot{
+      height:64px;
+      border-radius:16px;
+      border:2px dashed rgba(95,115,255,.25);
+      background:rgba(95,115,255,.06);
+      display:grid; place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .slot .ghost{
+      font-size:14px;
+      opacity:.55;
+      font-weight:1000;
+      color:var(--muted);
+      text-align:center;
+      padding:0 6px;
+      line-height:1.2;
+      pointer-events:none;
+      z-index:1;
+    }
+    .slot.filled .ghost{ opacity:0; transform:translateY(6px); }
+    .slot .item{ position:relative; z-index:2; }
+
+    .slot.filled{ border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.08); }
+    .slot.bad{ border-color:rgba(239,68,68,.45); background:rgba(239,68,68,.08); }
+
+    /* --- Toast / Feedback --- */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background:#fff;
+      border:1px solid rgba(203,213,225,.9);
+      border-radius:999px;
+      padding:10px 14px;
+      box-shadow:0 18px 40px rgba(2,8,23,.16);
+      font-weight:1000;
+      display:flex; align-items:center; gap:10px;
+      z-index:80;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .18s ease, transform .18s ease;
+      max-width:min(520px, calc(100vw - 30px));
+    }
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(-2px);
+    }
+    .toast .ok{ color:var(--good); }
+    .toast .no{ color:var(--bad); }
+    .toast .small{ color:var(--muted); font-size:12px; font-weight:900; }
+
+    /* --- Pause Overlay --- */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,.55);
+      display:none;
+      z-index:90;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      backdrop-filter: blur(4px);
+    }
+    .overlay.show{ display:flex; }
+    .overlayCard{
+      width:min(560px, 100%);
+      background:#fff;
+      border-radius:22px;
+      border:1px solid rgba(203,213,225,.9);
+      box-shadow:0 22px 60px rgba(2,8,23,.28);
+      padding:16px;
+      text-align:center;
+    }
+    .overlayTitle{ margin:0; font-size:20px; font-weight:1000; letter-spacing:.2px; }
+    .overlaySub{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-weight:900;
+      line-height:1.6;
+      font-size:13px;
+    }
+
+    /* --- Result --- */
+    .stars{ display:flex; gap:10px; justify-content:center; margin:10px 0 0; font-size:30px; }
+    .stars .on{ filter:drop-shadow(0 12px 20px rgba(249,216,93,.40)); }
+    .resultNum{
+      font-size:40px;
+      font-weight:1000;
+      margin:8px 0 0;
+      text-align:center;
+      font-family:"Fredoka","Noto Sans TC",sans-serif;
+    }
+
+    /* --- Leaderboard --- */
+    .boardList{ display:grid; gap:10px; }
+    .row{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(226,232,240,.95);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(2,8,23,.06);
+    }
+    .rowLeft{ display:flex; align-items:center; gap:10px; min-width:0; }
+    .rank{
+      width:34px; height:34px;
+      border-radius:14px;
+      display:grid; place-items:center;
+      background:rgba(95,115,255,.12);
+      border:1px solid rgba(95,115,255,.18);
+      font-weight:1000;
+      font-family:"Fredoka","Noto Sans TC",sans-serif;
+    }
+    .who{ min-width:0; display:flex; flex-direction:column; }
+    .who b{ font-weight:1000; }
+    .who span{ font-size:12px; font-weight:900; color:var(--muted); }
+    .rowRight{
+      font-weight:1000;
+      font-family:"Fredoka","Noto Sans TC",sans-serif;
+      display:flex; align-items:center; gap:10px;
+      white-space:nowrap;
+    }
+    .rowRight i{ color:var(--brand); }
+
+    /* --- Ruby for 注音 --- */
+    ruby{ ruby-position:over; }
+    rt{ font-size:.62em; letter-spacing:.06em; color:rgba(100,116,139,.95); font-weight:900; }
+
+    /* --- RWD --- */
+    @media (max-width: 900px){
+      .grid2{ grid-template-columns:1fr; }
+      .levelGrid{ grid-template-columns:1fr; }
+      .brandLeft{ min-width:auto; }
+      .brandName{ font-size:22px; }
+      .progress{ width:140px; }
+      .sceneArt{ width:86px; height:86px; }
+      .slots{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+    }
+    @media (max-width: 520px){
+      .heroInner{ padding:10px 12px; }
+      .avatarRing{ width:42px; height:42px; }
+      .avatarRing img{ width:34px; height:34px; }
+      .brandName{ font-size:20px; }
+      .pillLink{ padding:9px 12px; gap:8px; }
+      .pillLink span{ font-size:13px; }
+      .hud{ gap:8px; }
+      .progress{ width:120px; }
+      .item{ width:50px; height:50px; border-radius:14px; }
+      .sceneCard{ padding:12px; }
+      .sceneArt{ width:78px; height:78px; border-radius:16px; }
+      .slots{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="heroInner">
+      <div class="brandLeft">
+        <div class="avatarRing" title="Jessie Math">
+          <img src="JESSIEMATH-Q.png" alt="JessieMath Avatar">
+        </div>
+        <div class="brandName">Jessie Math</div>
+      </div>
+
+      <nav class="heroRight">
+        <a class="pillLink" href="https://jessiemath0703-chu.github.io/website2/" target="_blank" rel="noopener">
+          <i class="fa-solid fa-house ico"></i><span>首頁</span>
+        </a>
+        <a class="pillLink" href="https://jessiemath0703-chu.github.io/Game-Lobby/" target="_blank" rel="noopener">
+          <i class="fa-solid fa-gamepad ico"></i><span>遊戲大廳</span>
+        </a>
+        <a class="pillLink back" href="https://jessiemath0703-chu.github.io/Game-Lobby/" target="_blank" rel="noopener">
+          <i class="fa-solid fa-chevron-left ico"></i><span>一年級十以內的數</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- START SCREEN -->
+    <section id="screenStart" class="screen active">
+      <div class="grid2">
+        <div class="bigHero">
+          <h1 class="bigTitle">一年級｜<span>主題一</span> 10 以內的數</h1>
+          <p class="bigSub">
+            用拖拉＋推移，把數字帶回家 🧡<br/>
+            <span style="font-weight:900;color:var(--muted);">
+              （每回合 60 秒｜答對 +5 秒｜答錯 -5 秒｜連擊 Combo｜星等 ★★★｜排行榜）
+            </span>
+          </p>
+
+          <div class="formRow">
+            <input id="nameInput" class="input" maxlength="10" placeholder="請輸入名字（必填）" />
+            <button id="btnStart" class="btn">
+              <i class="fa-solid fa-rocket"></i>開始冒險
+            </button>
+            <button id="btnGoBoard" class="btn btnGhost">
+              <i class="fa-solid fa-trophy"></i>看排行榜
+            </button>
+          </div>
+
+          <div style="margin-top:14px" class="chipRow">
+            <div class="chip"><span class="dot"></span>拖拉：把物件放到正確位置</div>
+            <div class="chip"><span class="dot" style="background:var(--accent);box-shadow:0 0 0 4px rgba(249,216,93,.18)"></span>推移：把滑桿推到底送出答案</div>
+            <div class="chip"><span class="dot" style="background:var(--good);box-shadow:0 0 0 4px rgba(34,197,94,.15)"></span>連擊：連續答對倍率加成</div>
+          </div>
+
+          <div style="margin-top:12px" class="mini">
+            <b>遊戲說明（有注音）</b><br/>
+            ① 每回合 <b>60 秒</b>，題目會一直隨機出現。<br/>
+            ② 答對：加 <b>5 秒</b>；答錯：扣 <b>5 秒</b>（不會扣到負數）。<br/>
+            ③ 你會看到「情境插圖卡」，跟著提示做就好：<br/>
+            　・<ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>ㄍㄜˋ</rt></ruby>：把東西放到盤子上<br/>
+            　・<ruby>推<rt>ㄊㄨㄟ</rt></ruby><ruby>過<rt>ㄍㄨㄛˋ</rt></ruby><ruby>去<rt>ㄑㄩˋ</rt></ruby>：把滑桿推到底送出答案<br/>
+            ④ 按「回關卡主選單」會直接結束本局，但<b>不寫入排行榜</b>（避免洗榜 😼）。<br/>
+            ⑤ ✅ 每關「可拖拉區」固定 <b>10 個</b>，而且「正確物件會多出幾個」——不能靠全拿硬過關。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <p class="title">今日任務</p>
+              <p class="sub">把數字變成你手上的魔法 ✨</p>
+            </div>
+            <div class="chip"><span class="dot"></span>三關整合</div>
+          </div>
+          <div class="cardBody">
+            <div class="mini" style="margin-bottom:10px">
+              <b>三關內容</b><br/>
+              1) <b>幾個就好</b>（1～5）：拖拉點心到盤子，剛剛好。<br/>
+              2) <b>數字在長大</b>（0～8）：先拖箱子，再推滑桿出發。<br/>
+              3) <b>每一個有位置</b>（2～8）：一一對應，把東西放進家。<br/>
+              <span style="color:var(--muted)">（可拖拉區將正確物件拉出</span>
+            </div>
+
+            <div class="btnRow">
+              <button class="btn btnGhost" id="btnQuickGuide">
+                <i class="fa-regular fa-circle-question"></i>小提示
+              </button>
+              <button class="btn btnBad" id="btnClearAll">
+                <i class="fa-solid fa-trash"></i>清空排行榜
+              </button>
+            </div>
+
+            <div class="mini" style="margin-top:10px;color:var(--muted)">
+              ※ 排行榜存在此裝置瀏覽器（localStorage）。<br/>
+              ※ 建議：老師可用「無痕視窗」做課堂測試。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECT -->
+    <section id="screenSelect" class="screen">
+      <div class="grid2">
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <p class="title">選擇關卡</p>
+              <p class="sub">哈囉 <span id="whoName" style="color:var(--brand);font-weight:1000"></span>，選一關開玩！</p>
+            </div>
+            <button class="btn btnGhost" id="btnBackToStart">
+              <i class="fa-solid fa-arrow-left"></i>回首頁
+            </button>
+          </div>
+
+          <div class="cardBody">
+            <div class="levelGrid">
+              <div class="levelCard" data-level="1">
+                <div class="levelTop">
+                  <div>
+                    <p class="levelName">第一關｜幾個就好</p>
+                    <p class="levelDesc">
+                      1～5：拖拉點心到盤子<br/>
+                      <ruby>幾<rt>ㄐㄧˇ</rt></ruby><ruby>個<rt>ㄍㄜˋ</rt></ruby>，就停手 ✨
+                    </p>
+                  </div>
+                  <div class="badge">🍎</div>
+                </div>
+                <div class="levelFoot">
+                  <span class="tinyPill"><i class="fa-solid fa-hand-pointer"></i>拖拉</span>
+                  <span class="tinyPill"><i class="fa-solid fa-clock"></i>60 秒</span>
+                </div>
+              </div>
+
+              <div class="levelCard" data-level="2">
+                <div class="levelTop">
+                  <div>
+                    <p class="levelName">第二關｜數字在長大</p>
+                    <p class="levelDesc">
+                      0～8：先裝箱子<br/>
+                      再把滑桿<ruby>推<rt>ㄊㄨㄟ</rt></ruby>到底出發
+                    </p>
+                  </div>
+                  <div class="badge">🚚</div>
+                </div>
+                <div class="levelFoot">
+                  <span class="tinyPill"><i class="fa-solid fa-hand-pointer"></i>拖拉</span>
+                  <span class="tinyPill"><i class="fa-solid fa-sliders"></i>推移</span>
+                </div>
+              </div>
+
+              <div class="levelCard" data-level="3">
+                <div class="levelTop">
+                  <div>
+                    <p class="levelName">第三關｜每一個有位置</p>
+                    <p class="levelDesc">
+                      一一對應：每個都要有家<br/>
+                      放進去就會吸住 🧲
+                    </p>
+                  </div>
+                  <div class="badge">🏠</div>
+                </div>
+                <div class="levelFoot">
+                  <span class="tinyPill"><i class="fa-solid fa-hand-pointer"></i>拖拉</span>
+                  <span class="tinyPill"><i class="fa-solid fa-children"></i>配對</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="card" style="box-shadow:none">
+              <div class="cardHead" style="background:transparent">
+                <div>
+                  <p class="title">選擇難度 / 速度</p>
+                  <p class="sub">同一關也能玩出不一樣的刺激感</p>
+                </div>
+              </div>
+              <div class="cardBody" style="padding-top:0">
+                <div class="segRow">
+                  <div class="seg" role="tablist" aria-label="difficulty">
+                    <button id="diffEasy" class="active" data-diff="easy"><i class="fa-solid fa-feather"></i>慢慢來</button>
+                    <button id="diffMid" data-diff="mid"><i class="fa-solid fa-bolt"></i>剛剛好</button>
+                    <button id="diffHard" data-diff="hard"><i class="fa-solid fa-fire"></i>挑戰者</button>
+                  </div>
+                  <button class="btn btnGood" id="btnStartSelected" disabled>
+                    <i class="fa-solid fa-play"></i>開始這一關
+                  </button>
+                  <button class="btn btnGhost" id="btnSelectBoard">
+                    <i class="fa-solid fa-trophy"></i>這關排行榜
+                  </button>
+                </div>
+
+                <div class="mini" style="margin-top:10px">
+                  <b>難度差異（可愛但不放水 😎）</b><br/>
+                  ・慢慢來：題目變化較少、物件較大、干擾較少<br/>
+                  ・剛剛好：題目變化更多、偶爾有小干擾<br/>
+                  ・挑戰者：題目更常變、干擾更多、操作更吃手感<br/>
+                  ✅ 三關拖拉區都固定 10 個，而且「正確物件一定多出」。
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <p class="title">今日排行榜（總覽）</p>
+              <p class="sub">看誰的手感像超能力</p>
+            </div>
+            <button class="btn btnGhost" id="btnBoardAll">
+              <i class="fa-solid fa-table-list"></i>全部榜單
+            </button>
+          </div>
+          <div class="cardBody">
+            <div class="mini" style="margin-bottom:10px">
+              這裡先顯示「各關卡＋剛剛好」的前 3 名。<br/>
+              想看更多 → 點「全部榜單」或「這關排行榜」。
+            </div>
+            <div id="boardPreview" class="boardList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="screenGame" class="screen">
+      <div class="card">
+        <div class="hud">
+          <div class="hudLeft">
+            <div class="hudPill"><i class="fa-solid fa-user"></i><span id="hudName">-</span></div>
+            <div class="hudPill"><i class="fa-solid fa-flag"></i><span id="hudLevel">-</span></div>
+            <div class="hudPill"><i class="fa-solid fa-gauge-high"></i><span id="hudDiff">-</span></div>
+          </div>
+          <div class="hudRight">
+            <div class="hudPill"><i class="fa-solid fa-star"></i>分數 <span id="hudScore">0</span></div>
+            <div class="hudPill"><i class="fa-solid fa-bolt"></i>Combo <span id="hudCombo">x1</span></div>
+            <div class="hudPill"><i class="fa-solid fa-hourglass-half"></i>時間 <span id="hudTime" class="good">60</span>s</div>
+            <div class="progress" aria-label="time progress"><div id="timeBar" class="bar"></div></div>
+          </div>
+        </div>
+
+        <div class="cardBody" style="padding:0">
+          <div class="gameArea">
+            <div class="sceneCard">
+              <div class="sceneArt" id="sceneArt"></div>
+              <div class="sceneText">
+                <p class="prompt" id="promptText">準備出題中…</p>
+                <p class="hint" id="hintText">提示：答對 +5 秒｜答錯 -5 秒｜連擊越高分越香 ✨</p>
+              </div>
+            </div>
+
+            <div class="workCard" id="workArea"></div>
+
+            <div class="btnRow" style="justify-content:space-between">
+              <div class="btnRow">
+                <button class="btn btnBad" id="btnRestart">
+                  <i class="fa-solid fa-rotate-right"></i>重新
+                </button>
+                <button class="btn btnGhost" id="btnPause">
+                  <i class="fa-solid fa-pause"></i><span id="pauseText">暫停</span>
+                </button>
+              </div>
+              <button class="btn btnGhost" id="btnBackMenu">
+                <i class="fa-solid fa-layer-group"></i>回關卡主選單
+              </button>
+            </div>
+
+            <div class="mini" style="color:var(--muted)">
+              小提醒：回主選單不會寫入排行榜（公平才可愛 🧡）
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screenResult" class="screen">
+      <div class="grid2">
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <p class="title">本局結算</p>
+              <p class="sub">你剛剛把數字帶回家了 ✨</p>
+            </div>
+            <button class="btn btnGhost" id="btnResultToMenu">
+              <i class="fa-solid fa-layer-group"></i>回關卡主選單
+            </button>
+          </div>
+          <div class="cardBody">
+            <div class="sceneCard" style="margin-bottom:12px">
+              <div class="sceneArt" id="resultArt"></div>
+              <div class="sceneText">
+                <p class="prompt" id="resultLine">你超棒。</p>
+                <p class="hint" id="resultTip">（分數越高，星星越亮）</p>
+              </div>
+            </div>
+
+            <div class="resultNum" id="resultScore">0</div>
+            <div class="stars" id="resultStars" aria-label="stars"></div>
+
+            <div style="height:12px"></div>
+            <div class="btnRow" style="justify-content:center">
+              <button class="btn btnGood" id="btnPlayAgain">
+                <i class="fa-solid fa-play"></i>再玩一次（同關同難度）
+              </button>
+              <button class="btn btnGhost" id="btnSeeBoardFromResult">
+                <i class="fa-solid fa-trophy"></i>看排行榜
+              </button>
+            </div>
+
+            <div class="mini" style="margin-top:10px;color:var(--muted)">
+              ※ 只有「時間跑完」的正常結束，才會寫入排行榜。
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <p class="title">本關排行榜（前 10）</p>
+              <p class="sub" id="resultBoardSub">-</p>
+            </div>
+            <button class="btn btnGhost" id="btnBoardAll2">
+              <i class="fa-solid fa-table-list"></i>全部榜單
+            </button>
+          </div>
+          <div class="cardBody">
+            <div id="boardHere" class="boardList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD SCREEN -->
+    <section id="screenBoard" class="screen">
+      <div class="card">
+        <div class="cardHead">
+          <div>
+            <p class="title">排行榜</p>
+            <p class="sub" id="boardTitleSub">看誰的手感像超能力 ⚡</p>
+          </div>
+          <div class="btnRow">
+            <button class="btn btnGhost" id="btnBoardBack">
+              <i class="fa-solid fa-arrow-left"></i>回上一頁
+            </button>
+            <button class="btn btnBad" id="btnClearAll2">
+              <i class="fa-solid fa-trash"></i>清空排行榜
+            </button>
+          </div>
+        </div>
+
+        <div class="cardBody">
+          <div class="segRow" style="margin-bottom:12px">
+            <div class="seg" role="tablist" aria-label="board-level">
+              <button class="active" data-blevel="1">第一關</button>
+              <button data-blevel="2">第二關</button>
+              <button data-blevel="3">第三關</button>
+            </div>
+            <div class="seg" role="tablist" aria-label="board-diff">
+              <button class="active" data-bdiff="easy">慢慢來</button>
+              <button data-bdiff="mid">剛剛好</button>
+              <button data-bdiff="hard">挑戰者</button>
+            </div>
+          </div>
+
+          <div id="boardFull" class="boardList"></div>
+
+          <div class="mini" style="margin-top:12px;color:var(--muted)">
+            小字一句：榜單不是壓力，是你的「手感日記」📓
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Pause Overlay -->
+  <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="overlayCard">
+      <h3 class="overlayTitle">暫停中⏸️</h3>
+      <p class="overlaySub">
+        時間停止、題目鎖住。<br/>
+        你可以深呼吸一下，再繼續把數字帶回家。
+      </p>
+      <div style="height:10px"></div>
+      <button id="btnOverlayResume" class="btn btnGood" style="width:100%;justify-content:center">
+        <i class="fa-solid fa-play"></i>繼續
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * Jessie Math - 主題一：10 以內的數
+     * 三關整合｜單一 HTML
+     * ✅ 改造：可拖拉區固定 10 個
+     * ✅ 改造：正確物件「一定多出」(比需要的更多) + 也有干擾
+     ***********************/
+
+    /* ---------- Utils ---------- */
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => [...el.querySelectorAll(sel)];
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+    const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
+    const nowISO = () => new Date().toISOString();
+
+    function escapeHTML(str){
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[s]));
+    }
+
+    // ✅ 固定 10 個：正確物件「多出」+ 一定有干擾
+    // - target：題目需要數量
+    // - extraMin：至少多出幾個正確物件（預設 2）
+    // - total：總數（預設 10）
+    function makeTenPoolMoreRight({ target, right, distractFrom, total=10, extraMin=2 }){
+      const pool = [];
+      // 1) 先放「比需要的更多」正確物件
+      const extra = rand(extraMin, extraMin+1); // 2~3（比較有感）
+      let rightCount = target + extra;
+
+      // 2) 保證至少留 2 個位置給干擾（更明顯，不會整盤都是正確）
+      rightCount = clamp(rightCount, 0, Math.max(0, total - 2));
+
+      // 3) 如果 target 太大導致 rightCount 不能大於 target，調整題目上限已在 DIFF 做保護
+      for(let i=0;i<rightCount;i++) pool.push(right);
+
+      // 4) 填滿剩下的都是干擾（也會有重複干擾，讓盤面更「真實」）
+      while(pool.length < total){
+        pool.push(pick(distractFrom));
+      }
+
+      pool.sort(()=>Math.random()-0.5);
+      return { pool, rightCount };
+    }
+
+    /* ---------- Screens ---------- */
+    const screens = {
+      start: $("#screenStart"),
+      select: $("#screenSelect"),
+      game: $("#screenGame"),
+      result: $("#screenResult"),
+      board: $("#screenBoard")
+    };
+    function showScreen(key){
+      Object.values(screens).forEach(s => s.classList.remove("active"));
+      screens[key].classList.add("active");
+    }
+
+    /* ---------- Global State ---------- */
+    const state = {
+      player: "",
+      level: null,
+      diff: "easy",
+      running: false,
+      paused: false,
+      time: 60,
+      score: 0,
+      combo: 0,
+      multiplier: 1,
+      tickId: null,
+      currentQ: null,
+      allowSubmit: true,
+      normalEnd: false,
+      backTarget: "select",
+      lastLevel: 1,
+      lastDiff: "easy",
+    };
+
+    /* ---------- Difficulty tuning ---------- */
+    // ✅ 為了「正確物件一定多出」，把 Level2/3 的上限稍微收在 8（避免 target 太靠近 10）
+    const DIFF = {
+      easy: { label:"慢慢來", pace: 1100, distract: 0, max1:5, max2:6, max3:6, slots:5, extraMin:2 },
+      mid:  { label:"剛剛好", pace: 850,  distract: 2, max1:5, max2:8, max3:7, slots:5, extraMin:2 },
+      hard: { label:"挑戰者", pace: 650,  distract: 4, max1:5, max2:8, max3:8, slots:6, extraMin:3 }
+    };
+
+    /* ---------- Leaderboard ---------- */
+    const LB_KEY = "JM_Topic1_10in_board_v1";
+    function loadLB(){
+      try{
+        const raw = localStorage.getItem(LB_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }catch(e){ return {}; }
+    }
+    function saveLB(obj){ localStorage.setItem(LB_KEY, JSON.stringify(obj)); }
+    function lbKey(level, diff){ return `L${level}_${diff}`; }
+    function pushScore({level, diff, name, score}){
+      const data = loadLB();
+      const k = lbKey(level,diff);
+      data[k] = data[k] || [];
+      data[k].push({ name, score, at: nowISO() });
+      data[k].sort((a,b)=> b.score - a.score);
+      data[k] = data[k].slice(0, 10);
+      saveLB(data);
+    }
+    function getBoard(level, diff){
+      const data = loadLB();
+      return (data[lbKey(level,diff)] || []);
+    }
+    function clearAllBoard(){ localStorage.removeItem(LB_KEY); }
+
+    /* ---------- Toast ---------- */
+    const toast = $("#toast");
+    let toastTimer = null;
+    function showToast(html){
+      toast.innerHTML = html;
+      toast.classList.add("show");
+      if(toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=> toast.classList.remove("show"), 1400);
+    }
+
+    /* ---------- Start Screen events ---------- */
+    $("#btnQuickGuide").addEventListener("click", ()=>{
+      showToast(`<i class="fa-solid fa-wand-magic-sparkles ok"></i>小提示：可拖拉區固定 10 個，而且正確物件會多出幾個～別全塞！<span class="small">（答對 +5 秒）</span>`);
+    });
+
+    function requireName(){
+      const v = ($("#nameInput").value || "").trim();
+      if(!v){
+        showToast(`<i class="fa-solid fa-circle-xmark no"></i>請先輸入名字（必填）`);
+        $("#nameInput").focus();
+        return null;
+      }
+      return v;
+    }
+
+    $("#btnStart").addEventListener("click", ()=>{
+      const name = requireName();
+      if(!name) return;
+      state.player = name;
+      $("#whoName").textContent = name;
+      $("#hudName").textContent = name;
+      renderBoardPreview();
+      showScreen("select");
+    });
+
+    $("#nameInput").addEventListener("keydown", (e)=>{
+      if(e.key === "Enter") $("#btnStart").click();
+    });
+
+    $("#btnGoBoard").addEventListener("click", ()=>{
+      const name = requireName();
+      if(!name) return;
+      state.player = name;
+      state.backTarget = "start";
+      openBoardScreen(1, "easy");
+    });
+
+    $("#btnClearAll").addEventListener("click", ()=>{
+      if(!confirm("要清空所有排行榜嗎？（此裝置的資料會消失）")) return;
+      clearAllBoard();
+      showToast(`<i class="fa-solid fa-trash ok"></i>已清空排行榜`);
+      renderBoardPreview();
+    });
+    $("#btnClearAll2").addEventListener("click", ()=>{
+      if(!confirm("要清空所有排行榜嗎？（此裝置的資料會消失）")) return;
+      clearAllBoard();
+      showToast(`<i class="fa-solid fa-trash ok"></i>已清空排行榜`);
+      renderFullBoard();
+      renderBoardHere();
+    });
+
+    /* ---------- Select Screen ---------- */
+    let selectedLevel = null;
+
+    function setDiff(diff){
+      state.diff = diff;
+      $$("#screenSelect .seg[aria-label='difficulty'] button").forEach(b=>{
+        b.classList.toggle("active", b.dataset.diff === diff);
+      });
+      renderBoardPreview();
+    }
+    $("#diffEasy").addEventListener("click", ()=> setDiff("easy"));
+    $("#diffMid").addEventListener("click", ()=> setDiff("mid"));
+    $("#diffHard").addEventListener("click", ()=> setDiff("hard"));
+
+    $$(".levelCard").forEach(card=>{
+      card.addEventListener("click", ()=>{
+        $$(".levelCard").forEach(c=> c.style.outline="none");
+        card.style.outline = "3px solid rgba(95,115,255,.35)";
+        selectedLevel = Number(card.dataset.level);
+        $("#btnStartSelected").disabled = false;
+        showToast(`<i class="fa-solid fa-flag ok"></i>已選擇第 ${selectedLevel} 關`);
+      });
+    });
+
+    $("#btnBackToStart").addEventListener("click", ()=> showScreen("start"));
+    $("#btnStartSelected").addEventListener("click", ()=>{
+      if(!selectedLevel) return;
+      startGame(selectedLevel, state.diff);
+    });
+
+    $("#btnSelectBoard").addEventListener("click", ()=>{
+      const lvl = selectedLevel || 1;
+      state.backTarget = "select";
+      openBoardScreen(lvl, state.diff);
+    });
+
+    $("#btnBoardAll").addEventListener("click", ()=>{
+      state.backTarget = "select";
+      openBoardScreen(1, "easy", true);
+    });
+
+    /* ---------- Board Preview ---------- */
+    function renderBoardPreview(){
+      const wrap = $("#boardPreview");
+      wrap.innerHTML = "";
+      const showDiff = "mid";
+      for(let lvl=1; lvl<=3; lvl++){
+        const list = getBoard(lvl, showDiff).slice(0,3);
+        const head = document.createElement("div");
+        head.className = "row";
+        head.innerHTML = `
+          <div class="rowLeft">
+            <div class="rank">${lvl}</div>
+            <div class="who">
+              <b>第 ${lvl} 關｜${DIFF[showDiff].label}</b>
+              <span>${list.length ? "前 3 名" : "目前還沒有人上榜"}</span>
+            </div>
+          </div>
+          <div class="rowRight"><i class="fa-solid fa-trophy"></i>${list.length ? (list[0].score+" 分") : "-"}</div>
+        `;
+        head.style.cursor = "pointer";
+        head.addEventListener("click", ()=>{
+          state.backTarget = "select";
+          openBoardScreen(lvl, showDiff);
+        });
+        wrap.appendChild(head);
+      }
+    }
+
+    /* ---------- Board Screen ---------- */
+    let boardLevel = 1;
+    let boardDiff = "easy";
+
+    function openBoardScreen(level, diff, openAll=false){
+      boardLevel = level;
+      boardDiff = diff;
+
+      $$("#screenBoard .seg[aria-label='board-level'] button").forEach(b=>{
+        const lv = Number(b.dataset.blevel);
+        b.classList.toggle("active", lv === boardLevel);
+      });
+      $$("#screenBoard .seg[aria-label='board-diff'] button").forEach(b=>{
+        b.classList.toggle("active", b.dataset.bdiff === boardDiff);
+      });
+
+      $("#boardTitleSub").textContent = openAll
+        ? "點上面切換關卡與難度，榜單就會跟著換。"
+        : `第 ${boardLevel} 關｜${DIFF[boardDiff].label}`;
+
+      renderFullBoard();
+      showScreen("board");
+    }
+
+    function renderFullBoard(){
+      const list = getBoard(boardLevel, boardDiff);
+      const wrap = $("#boardFull");
+      wrap.innerHTML = "";
+
+      if(!list.length){
+        wrap.innerHTML = `
+          <div class="mini" style="padding:12px;border:1px dashed rgba(148,163,184,.6);border-radius:16px;background:rgba(241,245,249,.6)">
+            目前還沒有排行榜資料。<br/>
+            去玩一局，讓你的名字先發光 ✨
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((r, idx)=>{
+        const row = document.createElement("div");
+        row.className = "row";
+        const medal = idx===0 ? "🥇" : idx===1 ? "🥈" : idx===2 ? "🥉" : "✨";
+        row.innerHTML = `
+          <div class="rowLeft">
+            <div class="rank">${idx+1}</div>
+            <div class="who">
+              <b>${escapeHTML(r.name)} <span style="opacity:.85">${medal}</span></b>
+              <span>${new Date(r.at).toLocaleString("zh-Hant-TW")}</span>
+            </div>
+          </div>
+          <div class="rowRight"><i class="fa-solid fa-star"></i>${r.score}</div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    $$("#screenBoard .seg[aria-label='board-level'] button").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        boardLevel = Number(btn.dataset.blevel);
+        $$("#screenBoard .seg[aria-label='board-level'] button").forEach(b=> b.classList.toggle("active", b===btn));
+        $("#boardTitleSub").textContent = `第 ${boardLevel} 關｜${DIFF[boardDiff].label}`;
+        renderFullBoard();
+      });
+    });
+    $$("#screenBoard .seg[aria-label='board-diff'] button").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        boardDiff = btn.dataset.bdiff;
+        $$("#screenBoard .seg[aria-label='board-diff'] button").forEach(b=> b.classList.toggle("active", b===btn));
+        $("#boardTitleSub").textContent = `第 ${boardLevel} 關｜${DIFF[boardDiff].label}`;
+        renderFullBoard();
+      });
+    });
+
+    $("#btnBoardBack").addEventListener("click", ()=>{
+      showScreen(state.backTarget || "select");
+    });
+
+    /* ---------- Drag & Drop Core ---------- */
+    const DND = { dragging:null, originParent:null, ghost:null, canDrop:null, perTarget:null, onMove:null };
+
+    function clearGhost(){
+      if(DND.ghost){ DND.ghost.remove(); DND.ghost = null; }
+    }
+
+    function enableDnD(sourceEl, targetEl, { canDrop=()=>true, onMove=()=>{}, perTarget=null } = {}){
+      function onDragStart(e){
+        const item = e.target.closest(".item");
+        if(!item) return;
+        e.dataTransfer.setData("text/plain", item.dataset.id);
+        e.dataTransfer.effectAllowed = "move";
+        setTimeout(()=> item.style.opacity = "0.6", 0);
+      }
+      function onDragEnd(e){
+        const item = e.target.closest(".item");
+        if(item) item.style.opacity = "";
+      }
+
+      sourceEl.addEventListener("dragstart", onDragStart);
+      sourceEl.addEventListener("dragend", onDragEnd);
+
+      function allowDrop(e){ e.preventDefault(); }
+      targetEl.addEventListener("dragover", allowDrop);
+      targetEl.addEventListener("drop", (e)=>{
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text/plain");
+        const item = document.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
+        if(!item) return;
+
+        const ok = canDrop(item, targetEl);
+        if(!ok) return;
+
+        if(perTarget){
+          const ok2 = perTarget(item, targetEl, e);
+          if(!ok2) return;
+        }
+
+        targetEl.appendChild(item);
+        item.style.opacity = "";
+        onMove(item, sourceEl, targetEl);
+      });
+
+      DND.canDrop = canDrop;
+      DND.perTarget = perTarget;
+      DND.onMove = onMove;
+    }
+
+    document.addEventListener("pointerdown", (e)=>{
+      const item = e.target.closest(".item");
+      if(!item) return;
+      if(state.paused || !state.running) return;
+
+      DND.dragging = item;
+      DND.originParent = item.parentElement;
+
+      const r = item.getBoundingClientRect();
+      clearGhost();
+      const ghost = item.cloneNode(true);
+      ghost.style.position = "fixed";
+      ghost.style.left = r.left+"px";
+      ghost.style.top = r.top+"px";
+      ghost.style.width = r.width+"px";
+      ghost.style.height = r.height+"px";
+      ghost.style.zIndex = "9999";
+      ghost.style.pointerEvents = "none";
+      ghost.style.transform = "scale(1.02)";
+      ghost.style.opacity = "0.92";
+      document.body.appendChild(ghost);
+
+      DND.ghost = ghost;
+      item.style.opacity = "0.35";
+    }, { passive:true });
+
+    document.addEventListener("pointermove", (e)=>{
+      if(!DND.dragging || !DND.ghost) return;
+      DND.ghost.style.left = (e.clientX - DND.ghost.offsetWidth/2)+"px";
+      DND.ghost.style.top  = (e.clientY - DND.ghost.offsetHeight/2)+"px";
+    }, { passive:true });
+
+    function pointerDropFinalize(e){
+      if(!DND.dragging) return;
+
+      const dragging = DND.dragging;
+      const originParent = DND.originParent;
+
+      const x = e.clientX, y = e.clientY;
+      const el = document.elementFromPoint(x,y);
+      const dropZone = el?.closest(".dropZone, .slot, .tray") || null;
+
+      let didDrop = false;
+
+      if(dropZone && typeof DND.canDrop === "function"){
+        const ok = DND.canDrop(dragging, dropZone);
+        if(ok){
+          if(typeof DND.perTarget === "function"){
+            const ok2 = DND.perTarget(dragging, dropZone, e);
+            if(ok2){
+              dropZone.appendChild(dragging);
+              didDrop = true;
+            }
+          }else{
+            dropZone.appendChild(dragging);
+            didDrop = true;
+          }
+        }
+      }
+
+      if(!didDrop){
+        originParent?.appendChild(dragging);
+      }
+
+      dragging.style.opacity = "";
+      clearGhost();
+
+      if(typeof DND.onMove === "function"){
+        DND.onMove(dragging, originParent, dropZone);
+      }
+
+      DND.dragging = null;
+      DND.originParent = null;
+    }
+
+    document.addEventListener("pointerup", pointerDropFinalize, { passive:true });
+    document.addEventListener("pointercancel", pointerDropFinalize, { passive:true });
+    window.addEventListener("blur", ()=>{ clearGhost(); if(DND.dragging){ DND.dragging.style.opacity=""; DND.dragging=null; DND.originParent=null; } });
+
+    /* ---------- Game Core ---------- */
+    const overlay = $("#overlay");
+    function setPaused(v){
+      state.paused = v;
+      overlay.classList.toggle("show", v);
+      $("#btnPause").innerHTML = v
+        ? `<i class="fa-solid fa-play"></i><span id="pauseText">繼續</span>`
+        : `<i class="fa-solid fa-pause"></i><span id="pauseText">暫停</span>`;
+    }
+
+    $("#btnOverlayResume").addEventListener("click", ()=>{
+      if(!state.running) return;
+      setPaused(false);
+    });
+
+    $("#btnPause").addEventListener("click", ()=>{
+      if(!state.running) return;
+      setPaused(!state.paused);
+    });
+
+    $("#btnBackMenu").addEventListener("click", ()=>{
+      if(!state.running) return;
+      stopGame(false);
+      showToast(`<i class="fa-solid fa-door-open ok"></i>已回到主選單（不寫入排行榜）`);
+      renderBoardPreview();
+      showScreen("select");
+    });
+
+    $("#btnRestart").addEventListener("click", ()=>{
+      if(!state.running) return;
+      restartSame();
+    });
+
+    $("#btnResultToMenu").addEventListener("click", ()=>{
+      renderBoardPreview();
+      showScreen("select");
+    });
+
+    $("#btnPlayAgain").addEventListener("click", ()=>{
+      startGame(state.lastLevel, state.lastDiff);
+    });
+
+    $("#btnSeeBoardFromResult").addEventListener("click", ()=>{
+      state.backTarget = "result";
+      openBoardScreen(state.lastLevel, state.lastDiff);
+    });
+
+    $("#btnBoardAll2").addEventListener("click", ()=>{
+      state.backTarget = "result";
+      openBoardScreen(1, "easy", true);
+    });
+
+    function restartSame(){
+      stopTick();
+      state.time = 60;
+      state.score = 0;
+      state.combo = 0;
+      state.multiplier = 1;
+      state.normalEnd = false;
+      state.allowSubmit = true;
+      updateHUD();
+      setPaused(false);
+      state.running = true;
+      makeQuestion();
+      startTick();
+      showToast(`<i class="fa-solid fa-rotate-right ok"></i>重開成功！衝吧～`);
+    }
+
+    function stopTick(){
+      if(state.tickId){ clearInterval(state.tickId); state.tickId = null; }
+    }
+
+    function startTick(){
+      stopTick();
+      state.tickId = setInterval(()=>{
+        if(!state.running || state.paused) return;
+        state.time = Math.max(0, state.time - 1);
+        updateHUD();
+
+        if(state.time <= 0){
+          stopGame(true);
+          showResult();
+        }
+      }, 1000);
+    }
+
+    function stopGame(normalEnd){
+      state.running = false;
+      state.paused = false;
+      state.normalEnd = !!normalEnd;
+      stopTick();
+      overlay.classList.remove("show");
+      clearGhost();
+    }
+
+    function startGame(level, diff){
+      state.level = level;
+      state.diff = diff;
+      state.lastLevel = level;
+      state.lastDiff = diff;
+
+      state.time = 60;
+      state.score = 0;
+      state.combo = 0;
+      state.multiplier = 1;
+      state.allowSubmit = true;
+      state.normalEnd = false;
+      state.running = true;
+      setPaused(false);
+
+      $("#hudName").textContent = state.player;
+      $("#hudLevel").textContent = `第 ${level} 關`;
+      $("#hudDiff").textContent = DIFF[diff].label;
+
+      updateHUD();
+      makeQuestion();
+      startTick();
+      showScreen("game");
+    }
+
+    function updateHUD(){
+      $("#hudScore").textContent = state.score;
+      $("#hudCombo").textContent = `x${state.multiplier}`;
+      $("#hudTime").textContent = state.time;
+
+      $("#hudTime").classList.toggle("good", state.time >= 20);
+      $("#hudTime").classList.toggle("bad", state.time < 20);
+
+      const ratio = clamp(state.time / 60, 0, 1);
+      $("#timeBar").style.transform = `scaleX(${ratio})`;
+    }
+
+    /* ---------- Scoring + Combo ---------- */
+    function onCorrect(extraMsg=""){
+      if(!state.running) return;
+      state.time = clamp(state.time + 5, 0, 999);
+      state.combo += 1;
+      state.multiplier = clamp(1 + Math.floor(state.combo / 3), 1, 6);
+      const base = 10;
+      const add = base * state.multiplier;
+      state.score += add;
+
+      updateHUD();
+      showToast(`<i class="fa-solid fa-circle-check ok"></i>答對！+5 秒　<span class="small">+${add} 分｜Combo x${state.multiplier}</span> ${extraMsg}`);
+
+      makeQuestionSoon();
+    }
+
+    function onWrong(correctText, extraMsg=""){
+      if(!state.running) return;
+      state.time = clamp(state.time - 5, 0, 999);
+      state.combo = 0;
+      state.multiplier = 1;
+      updateHUD();
+
+      showToast(`<i class="fa-solid fa-circle-xmark no"></i>答錯！-5 秒　<span class="small">正確：${correctText}</span> ${extraMsg}`);
+
+      makeQuestionSoon();
+    }
+
+    function makeQuestionSoon(){
+      state.allowSubmit = false;
+      setTimeout(()=>{
+        if(!state.running) return;
+        state.allowSubmit = true;
+        makeQuestion();
+      }, DIFF[state.diff].pace);
+    }
+
+    /* ---------- Scene cards (simple SVG) ---------- */
+    function sceneSVG(kind){
+      if(kind === "count"){
+        const fruit = pick(["🍎","🍌","🍓","🍇"]);
+        return `
+          <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="rgba(95,115,255,.30)"/>
+                <stop offset="1" stop-color="rgba(247,179,194,.26)"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="12" width="100" height="96" rx="18" fill="url(#g1)" />
+            <text x="60" y="70" text-anchor="middle" font-size="46">${fruit}</text>
+            <text x="60" y="98" text-anchor="middle" font-size="14" fill="rgba(15,23,42,.75)" font-weight="900">幾個就好</text>
+          </svg>
+        `;
+      }
+      if(kind === "truck"){
+        return `
+          <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="rgba(249,216,93,.35)"/>
+                <stop offset="1" stop-color="rgba(95,115,255,.22)"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="12" width="100" height="96" rx="18" fill="url(#g2)" />
+            <rect x="28" y="56" width="46" height="22" rx="6" fill="rgba(15,23,42,.18)"/>
+            <rect x="74" y="62" width="18" height="16" rx="4" fill="rgba(15,23,42,.18)"/>
+            <circle cx="42" cy="82" r="7" fill="rgba(15,23,42,.22)"/>
+            <circle cx="72" cy="82" r="7" fill="rgba(15,23,42,.22)"/>
+            <text x="60" y="44" text-anchor="middle" font-size="14" fill="rgba(15,23,42,.75)" font-weight="1000">推到底出發</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+          <defs>
+            <linearGradient id="g3" x1="0" x2="1">
+              <stop offset="0" stop-color="rgba(95,115,255,.26)"/>
+              <stop offset="1" stop-color="rgba(34,197,94,.18)"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="12" width="100" height="96" rx="18" fill="url(#g3)" />
+          <path d="M34 64 L60 44 L86 64 V92 H34 Z" fill="rgba(15,23,42,.18)"/>
+          <rect x="55" y="74" width="10" height="18" rx="2" fill="rgba(255,255,255,.75)"/>
+          <text x="60" y="38" text-anchor="middle" font-size="14" fill="rgba(15,23,42,.75)" font-weight="1000">一一對應</text>
+        </svg>
+      `;
+    }
+
+    /* ---------- Questions by level ---------- */
+    function makeQuestion(){
+      if(!state.running || state.paused) return;
+      if(state.level === 1) return makeQ1();
+      if(state.level === 2) return makeQ2();
+      return makeQ3();
+    }
+
+    /* ===== Level 1 ===== */
+    function makeQ1(){
+      $("#sceneArt").innerHTML = sceneSVG("count");
+
+      const animals = ["🐰","🐶","🐱","🐻","🦊"];
+      const foods = ["🍎","🍌","🍓","🍇","🍪","🧁"];
+      const a = pick(animals);
+      const food = pick(foods);
+
+      const target = rand(1, DIFF[state.diff].max1);
+      const altFoods = foods.filter(x=>x!==food);
+
+      const { pool, rightCount } = makeTenPoolMoreRight({
+        target,
+        right: food,
+        distractFrom: altFoods,
+        total: 10,
+        extraMin: DIFF[state.diff].extraMin
+      });
+
+      state.currentQ = { target, food, animal:a, level:1, pool, rightCount };
+
+      $("#promptText").innerHTML =
+        `${a} 說：我要 <span class="hi">${target}</span> 個 ${food}！<br/>把 ${food} <ruby>拖<rt>ㄊㄨㄛ</rt></ruby>到盤子上（剛剛好就送出）`;
+
+      $("#hintText").innerHTML =
+        `提示：可拖拉區 10 個，${food} 會「多出」(共有 ${rightCount} 個)，要挑對數量才行 ✨`;
+
+      renderLevel1UI();
+    }
+
+    function renderLevel1UI(){
+      const { target, food, pool, rightCount } = state.currentQ;
+      const work = $("#workArea");
+      work.innerHTML = `
+        <div class="mini" style="margin-bottom:10px">
+          目標：盤子裡要有 <b>${target}</b> 個 ${food}
+          <span style="opacity:.85">（${food} 共有 ${rightCount} 個，會多出）</span>
+        </div>
+
+        <div class="dropZone" id="plateZone">
+          <div class="countBubble"><i class="fa-solid fa-bowl-food"></i><span>盤子：<b id="plateCount">0</b> 個</span></div>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="mini" style="margin-bottom:8px">點心區（固定 10 個，可拖拉）</div>
+        <div class="tray" id="trayZone"></div>
+
+        <div class="btnRow" style="margin-top:12px;justify-content:flex-end">
+          <button class="btn btnGood" id="btnSubmitQ1"><i class="fa-solid fa-paper-plane"></i>送出</button>
+        </div>
+      `;
+
+      const tray = $("#trayZone");
+      pool.forEach((emo, idx)=>{
+        const d = document.createElement("div");
+        d.className = "item";
+        d.textContent = emo;
+        d.setAttribute("draggable","true");
+        d.dataset.emo = emo;
+        d.dataset.id = "i"+idx;
+        tray.appendChild(d);
+      });
+
+      const plate = $("#plateZone");
+      enableDnD(tray, plate, {
+        canDrop: () => true,
+        onMove: () => updatePlateCount(food),
+      });
+
+      $("#btnSubmitQ1").addEventListener("click", ()=>{
+        if(!state.allowSubmit || state.paused) return;
+        const plateItems = $$("#plateZone .item");
+        const cntFood = plateItems.filter(x=>x.dataset.emo===food).length;
+        const cntAll = plateItems.length;
+        if(cntFood === target && cntAll === target){
+          onCorrect("");
+        }else{
+          onWrong(`${target} 個 ${food}`, "");
+          flashZone("#plateZone", false);
+        }
+      });
+
+      updatePlateCount(food);
+    }
+
+    function updatePlateCount(food){
+      const plateItems = $$("#plateZone .item");
+      $("#plateCount").textContent = plateItems.length;
+
+      const ok = plateItems.length === state.currentQ.target &&
+                 plateItems.every(x=>x.dataset.emo === food);
+      flashZone("#plateZone", ok, true);
+    }
+
+    function flashZone(sel, ok, soft=false){
+      const z = $(sel);
+      z.classList.remove("good","bad");
+      if(ok) z.classList.add("good");
+      else z.classList.add("bad");
+      if(!ok && soft){
+        setTimeout(()=> z.classList.remove("bad"), 220);
+      }
+    }
+
+    /* ===== Level 2 ===== */
+    function makeQ2(){
+      $("#sceneArt").innerHTML = sceneSVG("truck");
+
+      const theme = pick([
+        { truck:"🚚", box:"📦", cargo:"書包" },
+        { truck:"🚚", box:"🧸", cargo:"玩具" },
+        { truck:"🚚", box:"🍞", cargo:"麵包" },
+        { truck:"🚚", box:"🧃", cargo:"果汁" }
+      ]);
+
+      const maxN = DIFF[state.diff].max2;     // ✅ <= 8
+      const target = rand(0, maxN);
+
+      const alts = ["📦","🧸","🍞","🧃","🍪","🧩","🎈","🧁"].filter(x=>x!==theme.box);
+
+      const { pool, rightCount } = makeTenPoolMoreRight({
+        target,
+        right: theme.box,
+        distractFrom: alts,
+        total: 10,
+        extraMin: DIFF[state.diff].extraMin
+      });
+
+      state.currentQ = { target, theme, pool, rightCount, level:2 };
+
+      if(target === 0){
+        $("#promptText").innerHTML =
+          `推車顯示 <span class="hi">0</span>：代表 <ruby>沒<rt>ㄇㄟˊ</rt></ruby><ruby>有<rt>ㄧㄡˇ</rt></ruby>。<br/>不用裝東西，把滑桿<ruby>推<rt>ㄊㄨㄟ</rt></ruby>到底就出發！`;
+      }else{
+        $("#promptText").innerHTML =
+          `推車顯示 <span class="hi">${target}</span>：請裝 <span class="hi">${target}</span> 個「${theme.cargo}」<br/>先拖上車，再把滑桿推到底出發！`;
+      }
+
+      $("#hintText").innerHTML = `提示：可拖拉區 10 個，${theme.box} 會多出（共有 ${rightCount} 個），推到底才算送出 😼`;
+      renderLevel2UI();
+    }
+
+    function renderLevel2UI(){
+      const { target, theme, pool, rightCount } = state.currentQ;
+      const work = $("#workArea");
+
+      work.innerHTML = `
+        <div class="mini" style="margin-bottom:10px">
+          目標：車上要有 <b>${target}</b> 個 ${theme.box}（${theme.cargo}）
+          <span style="opacity:.85">（${theme.box} 共有 ${rightCount} 個，會多出）</span>
+        </div>
+
+        <div class="dropZone" id="truckZone">
+          <div class="countBubble"><i class="fa-solid fa-truck"></i><span>車上：<b id="truckCount">0</b> 個</span></div>
+        </div>
+
+        <div style="height:10px"></div>
+
+        <div class="mini" style="margin-bottom:8px">月台（固定 10 個，可拖拉）</div>
+        <div class="tray" id="dockZone"></div>
+
+        <div class="pushWrap">
+          <div class="pushLabel">
+            <div><i class="fa-solid fa-sliders" style="color:var(--brand)"></i> 推移送出</div>
+            <span id="pushHint">${target===0 ? "不用裝，直接推到底" : "裝好再推到底"}</span>
+          </div>
+          <input id="pushRange" type="range" min="0" max="100" value="0" />
+          <div class="mini" style="margin-top:8px;color:var(--muted)">
+            若數量不對，滑桿會自動彈回（它在守護你的正確率）。
+          </div>
+        </div>
+      `;
+
+      const dock = $("#dockZone");
+      pool.forEach((emo, idx)=>{
+        const d = document.createElement("div");
+        d.className = "item";
+        d.textContent = emo;
+        d.setAttribute("draggable","true");
+        d.dataset.emo = emo;
+        d.dataset.id = "b"+idx;
+        dock.appendChild(d);
+      });
+
+      const truck = $("#truckZone");
+      enableDnD(dock, truck, {
+        canDrop: ()=> true,
+        onMove: ()=> updateTruckCount(),
+      });
+
+      const range = $("#pushRange");
+      range.addEventListener("input", ()=>{
+        if(state.paused || !state.running || !state.allowSubmit) { range.value = 0; return; }
+
+        const ok = isTruckCorrect();
+        if(Number(range.value) >= 98){
+          if(ok){
+            range.value = 0;
+            onCorrect("");
+          }else{
+            range.value = 0;
+            onWrong(`${target} 個 ${theme.box}`, "");
+            flashZone("#truckZone", false);
+          }
+        }else{
+          if(!ok && Number(range.value) > 55){
+            range.value = Math.max(40, Number(range.value) - (state.diff==="hard"?10:6));
+          }
+        }
+      });
+
+      updateTruckCount();
+    }
+
+    function updateTruckCount(){
+      const items = $$("#truckZone .item");
+      $("#truckCount").textContent = items.length;
+      flashZone("#truckZone", isTruckCorrect(), true);
+    }
+
+    function isTruckCorrect(){
+      const { target, theme } = state.currentQ;
+      const items = $$("#truckZone .item");
+      const cntRight = items.filter(x=>x.dataset.emo===theme.box).length;
+      const cntAll = items.length;
+      return (cntAll === target && cntRight === target);
+    }
+
+    /* ===== Level 3 ===== */
+    function makeQ3(){
+      $("#sceneArt").innerHTML = sceneSVG("home");
+
+      const family = pick([
+        { who:"🐰", item:"🥕", name:"兔子", thing:"蘿蔔" },
+        { who:"🐶", item:"🦴", name:"小狗", thing:"骨頭" },
+        { who:"🐱", item:"🐟", name:"小貓", thing:"魚" },
+        { who:"🐻", item:"🍯", name:"小熊", thing:"蜂蜜" }
+      ]);
+
+      const maxN = DIFF[state.diff].max3; // ✅ <= 8
+      const target = rand(2, maxN);
+
+      const alts = ["🥕","🦴","🐟","🍯","🍪","🍎","🧸","🧃"].filter(x=>x!==family.item);
+
+      const { pool, rightCount } = makeTenPoolMoreRight({
+        target,
+        right: family.item,
+        distractFrom: alts,
+        total: 10,
+        extraMin: DIFF[state.diff].extraMin
+      });
+
+      state.currentQ = { family, target, pool, rightCount, homes: target, level:3 };
+
+      $("#promptText").innerHTML =
+        `${family.who} 要回家！請把 <span class="hi">${target}</span> 個 ${family.item} 放進 <ruby>家<rt>ㄐㄧㄚ</rt></ruby>裡（每個家一個）。`;
+
+      $("#hintText").innerHTML =
+        `提示：可拖拉區 10 個，${family.item} 會多出（共有 ${rightCount} 個）。放對會吸住 🧲`;
+
+      renderLevel3UI();
+    }
+
+    function renderLevel3UI(){
+      const { family, target, pool, rightCount, homes } = state.currentQ;
+      const work = $("#workArea");
+
+      work.innerHTML = `
+        <div class="mini" style="margin-bottom:10px">
+          目標：把 <b>${target}</b> 個 ${family.item}（${family.thing}）放進家裡（每個家只能放 1 個）
+          <span style="opacity:.85">（${family.item} 共有 ${rightCount} 個，會多出）</span>
+        </div>
+
+        <div class="slots" id="homeSlots"></div>
+
+        <div style="height:10px"></div>
+
+        <div class="mini" style="margin-bottom:8px">物件區（固定 10 個，可拖拉）</div>
+        <div class="tray" id="itemTray"></div>
+
+        <div class="btnRow" style="margin-top:12px;justify-content:flex-end">
+          <button class="btn btnGood" id="btnSubmitQ3"><i class="fa-solid fa-paper-plane"></i>送出</button>
+        </div>
+      `;
+
+      const slots = $("#homeSlots");
+      for(let i=0;i<homes;i++){
+        const s = document.createElement("div");
+        s.className = "slot";
+        s.dataset.slot = String(i);
+        s.innerHTML = `<div class="ghost">第 ${i+1} 個家</div>`;
+        slots.appendChild(s);
+      }
+
+      const tray = $("#itemTray");
+      pool.forEach((emo, idx)=>{
+        const d = document.createElement("div");
+        d.className = "item";
+        d.textContent = emo;
+        d.setAttribute("draggable","true");
+        d.dataset.emo = emo;
+        d.dataset.id = "c"+idx;
+        tray.appendChild(d);
+      });
+
+      const allSlots = $$("#homeSlots .slot");
+      allSlots.forEach(slot=>{
+        enableDnD(tray, slot, {
+          canDrop: (item, zone) => zone.classList.contains("slot"),
+          perTarget: (item, zone) => {
+            if(zone.querySelector(".item")){
+              zone.classList.add("bad");
+              setTimeout(()=> zone.classList.remove("bad"), 220);
+              return false;
+            }
+            if(item.dataset.emo !== family.item){
+              zone.classList.add("bad");
+              setTimeout(()=> zone.classList.remove("bad"), 220);
+              showToast(`<i class="fa-solid fa-circle-xmark no"></i>這個不是 ${family.item}，回去再找找 ✨`);
+              return false;
+            }
+            zone.classList.add("filled");
+            const g = zone.querySelector(".ghost");
+            if(g) g.style.display = "none";
+            return true;
+          },
+          onMove: ()=> updateHomesFilled(),
+        });
+      });
+
+      $("#btnSubmitQ3").addEventListener("click", ()=>{
+        if(!state.allowSubmit || state.paused) return;
+        const filled = countCorrectHomes();
+        if(filled === target){
+          onCorrect("");
+        }else{
+          onWrong(`${target} 個 ${family.item}`, "");
+          pulseHomes();
+        }
+      });
+
+      updateHomesFilled();
+    }
+
+    function countCorrectHomes(){
+      const { family } = state.currentQ;
+      const slots = $$("#homeSlots .slot");
+      let ok = 0;
+      slots.forEach(s=>{
+        const it = s.querySelector(".item");
+        if(it && it.dataset.emo === family.item) ok++;
+      });
+      return ok;
+    }
+
+    function updateHomesFilled(){
+      const { target, family, rightCount } = state.currentQ;
+      const ok = countCorrectHomes();
+      $("#hintText").innerHTML = `目前已放對 <span class="hi">${ok}</span> / ${target}（${family.item} 共有 ${rightCount} 個，挑到剛剛好）`;
+    }
+
+    function pulseHomes(){
+      const slots = $$("#homeSlots .slot");
+      slots.forEach(s=>{
+        if(!s.querySelector(".item")) s.classList.add("bad");
+      });
+      setTimeout(()=> slots.forEach(s=> s.classList.remove("bad")), 220);
+    }
+
+    /* ---------- Result + Save ---------- */
+    function starsFor(score){
+      if(score >= 260) return 3;
+      if(score >= 160) return 2;
+      return 1;
+    }
+
+    function showResult(){
+      if(state.normalEnd){
+        pushScore({ level: state.level, diff: state.diff, name: state.player, score: state.score });
+      }
+
+      $("#resultScore").textContent = state.score;
+      $("#resultArt").innerHTML = $("#sceneArt").innerHTML;
+
+      const s = starsFor(state.score);
+      const starsEl = $("#resultStars");
+      starsEl.innerHTML = "";
+      for(let i=1;i<=3;i++){
+        const span = document.createElement("span");
+        span.textContent = "★";
+        span.className = i<=s ? "on" : "";
+        starsEl.appendChild(span);
+      }
+
+      $("#resultLine").textContent =
+        state.normalEnd ? "時間到！你把數字穩穩送回家了。" : "本局結束（未寫入排行榜）";
+      $("#resultTip").textContent =
+        state.normalEnd ? "已寫入排行榜，星星會記得你 ✨" : "想上榜？就讓時間跑完收官～";
+
+      $("#resultBoardSub").textContent = `第 ${state.level} 關｜${DIFF[state.diff].label}`;
+      renderBoardHere();
+      showScreen("result");
+    }
+
+    function renderBoardHere(){
+      const wrap = $("#boardHere");
+      wrap.innerHTML = "";
+      const list = getBoard(state.lastLevel, state.lastDiff);
+
+      if(!list.length){
+        wrap.innerHTML = `
+          <div class="mini" style="padding:12px;border:1px dashed rgba(148,163,184,.6);border-radius:16px;background:rgba(241,245,249,.6)">
+            目前還沒有排行榜資料。<br/>
+            再玩一局，讓你先發光 ✨
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((r, idx)=>{
+        const row = document.createElement("div");
+        row.className = "row";
+        const medal = idx===0 ? "🥇" : idx===1 ? "🥈" : idx===2 ? "🥉" : "✨";
+        row.innerHTML = `
+          <div class="rowLeft">
+            <div class="rank">${idx+1}</div>
+            <div class="who">
+              <b>${escapeHTML(r.name)} <span style="opacity:.85">${medal}</span></b>
+              <span>${new Date(r.at).toLocaleString("zh-Hant-TW")}</span>
+            </div>
+          </div>
+          <div class="rowRight"><i class="fa-solid fa-star"></i>${r.score}</div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    /* ---------- Initial ---------- */
+    renderBoardPreview();
+  </script>
+</body>
+</html>
